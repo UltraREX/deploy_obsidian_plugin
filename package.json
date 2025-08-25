@@ -1,0 +1,46 @@
+{
+  "name": "deply-obsidian-plugin",
+  "displayName": "Deploy Obsidian Plugin",
+  "version": "0.0.1",
+  "publisher": "Ray",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "extension.deployObsidianPlugin",
+        "title": "Deploy Obsidian Plugin Files"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Deployment Settings",
+      "properties": {
+        "deployObsidianPlugin.deployPath": {
+          "type": "string",
+          "default": "",
+          "description": "The path to your Obsidian vault where the plugin files will be deployed."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/vscode": "^1.103.0",
+    "eslint": "^9.34.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "fs-extra": "^11.3.1"
+  }
+}
